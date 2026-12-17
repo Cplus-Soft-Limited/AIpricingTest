@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# Raw enquiry sheets contain names, emails and phone numbers. They are only needed
+# locally to run `python ingest.py`; the app reads data/enquiries_clean.csv instead.
+data/enquiries_archive_2026.csv
+data/enquiries_current.csv

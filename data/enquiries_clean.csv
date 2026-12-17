@@ -1,0 +1,227 @@
+id,pickup_location,dropoff_location,is_roundtrip,number_of_passengers,travel_date,status,admin_price,total_distance,source,price_unit,seats,buses,wheelchair,status_inferred,enquiry_no,distance_source
+900000,St Patrick's Boys' National School Skibbereen,Dunmanway Swimming Pool,True,30,2025-09-12,BOOKED,100,,enquiry_archive,week,,1,False,False,3746,
+900001,Mount Saint Michael's Secondary School,"Marina Ice skating, Cork",True,65,2026-01-14,QUOTED,680,,enquiry_archive,trip,62,1,False,False,4426,
+900002,Mount Saint Michael's Secondary School,"St Ailbe's, Tipperary, E34H596",True,17,2026-01-15,BOOKED,500,,enquiry_archive,trip,,1,False,False,4382,
+900003,Mount Saint Michael's Secondary School,Douglas Community School,True,52,2026-01-15,BOOKED,600,138.4,enquiry_archive,trip,52,1,False,False,4423,old_export
+900004,Skibbereen Community School,"Clohane, Skibbereen P81 DH50",True,50,2026-01-15,BOOKED,150,,enquiry_archive,trip,50,1,False,False,4428,
+900005,Skibbereen Community School,"ST. AL’S, CARRIGTWOHILL",True,41,2026-01-16,BOOKED,600,,enquiry_archive,trip,,1,False,False,4422,
+900006,St Patrick's Boys' National School Skibbereen,Ballinacarriga GAA,True,20,2026-01-22,BOOKED,260,,enquiry_archive,trip,,1,False,False,4488,
+900007,Sacred Heart Secondary School Clonakilty,"Briary, Gap Macroom",True,30,2026-01-26,BOOKED,400,,enquiry_archive,trip,,1,False,False,4389,
+900008,Skibbereen Community School,Virgin Media Park,True,33,2026-01-27,QUOTED,480,160.6,enquiry_archive,trip,,1,False,False,4507,old_export
+900009,Bunscoil Fachtna,Rossmore theatre,True,29,2026-01-29,BOOKED,260,,enquiry_archive,trip,,1,False,False,4427,
+900010,Lisavaird,Rossmore Theatre,True,15,2026-01-29,BOOKED,180,,enquiry_archive,trip,,1,False,False,4519,
+900011,Drinagh National School,Drimoleague Church,True,30,2026-02-03,BOOKED,240,18.8,enquiry_archive,trip,,1,False,False,4508,old_export
+900012,Sacred Heart Secondary School Clonakilty,Kilorglin RFC,True,28,2026-02-03,BOOKED,499,,enquiry_archive,trip,,1,False,False,4538,
+900013,Skibbereen Community School,Castlehaven Farm,True,41,2026-02-05,BOOKED,200,,enquiry_archive,trip,,1,False,False,4554,
+900014,Skibbereen Community School,"Christian's College, Cork",True,33,2026-02-05,BOOKED,450,,enquiry_archive,trip,33,1,False,False,4567,
+900015,Skibbereen Community School,"Christian's College, Cork",True,41,2026-02-05,QUOTED,520,,enquiry_archive,trip,,1,False,False,4567,
+900016,Drinagh National School,Drimoleague Church,True,30,2026-02-11,BOOKED,240,18.8,enquiry_archive,trip,,1,False,False,4508,old_export
+900017,Drinagh National School,Drimoleague Church,True,11,2026-02-12,BOOKED,150,18.8,enquiry_archive,trip,,1,False,False,4508,old_export
+900018,Gaelscoil Skibbereen,Baltimore,True,35,2026-02-12,BOOKED,400,,enquiry_archive,week,,1,False,False,4531,
+900019,Mount Saint Michael's Secondary School,SCS,True,73,2026-02-12,QUOTED,350,44.0,enquiry_archive,trip,67,1,False,False,4511,old_export
+900020,Mount Saint Michael's Secondary School,to a local farm,True,30,2026-02-25,BOOKED,150,,enquiry_archive,trip,,1,False,False,4670,
+900021,Ardfield National School,Barryroe NS,True,40,2026-02-26,BOOKED,350,37.2,enquiry_archive,trip,41,1,False,False,4460,old_export
+900022,Bunscoil Fachtna,Barryroe National School,True,10,2026-02-26,BOOKED,200,,enquiry_archive,trip,16,1,False,False,4577,
+900023,Skibbereen Community School,Clon RFC,True,42,2026-02-26,BOOKED,350,,enquiry_archive,trip,,1,False,False,4673,
+900024,Skibbereen Community School,Clon RFC,True,30,2026-02-26,BOOKED,450,,enquiry_archive,trip,30,1,False,False,4673,
+900025,Mount Saint Michael's Secondary School,UL,True,21,2026-02-27,QUOTED,600,349.5,enquiry_archive,trip,20,1,False,False,4621,old_export
+900026,Union Hall National School,Drinagh RFC pitch,True,30,2026-02-27,BOOKED,450,27.0,enquiry_archive,trip,,1,False,False,4672,old_export
+900027,Skibbereen Community School,Cork Fe's City Centre,True,41,2026-03-03,REJECTED,520,,enquiry_archive,trip,,1,False,False,4690,
+900028,Skibbereen Community School,Gougane Barra,True,33,2026-03-04,BOOKED,380,,enquiry_archive,trip,,1,False,False,4691,
+900029,Reenascreena National Catholic School,Darrara College,True,54,2026-03-10,REJECTED,300,,enquiry_archive,trip,,1,False,False,4652,
+900030,Bunscoil Fachtna,Teagasc Clonakilty Agricultural College,True,53,2026-03-11,BOOKED,300,,enquiry_archive,trip,,1,False,False,4679,
+900031,Mount Saint Michael's Secondary School,Mallow GAA Grounds,True,33,2026-03-13,BOOKED,500,,enquiry_archive,trip,33,1,False,False,4769,
+900032,Skibbereen Community School,4G Bishosptown,True,30,2026-03-13,BOOKED,450,,enquiry_archive,trip,30,1,False,False,4776,
+900033,St Patrick's Boys' National School Skibbereen,Bishopstown GAA,True,21,2026-03-13,BOOKED,400,,enquiry_archive,trip,,1,False,False,4743,
+900034,Skibbereen Community School,Bantry Cinema,True,140,2026-03-16,BOOKED,1000,58.2,enquiry_archive,trip,,1,True,False,4715,old_export
+900035,Sacred Heart Secondary School Clonakilty,Mallow GAA Complex,True,24,2026-03-18,REJECTED,480,,enquiry_archive,trip,,1,False,False,4777,
+900036,Sacred Heart Secondary School Clonakilty,"Cork Colleges Pitch, Mahon",True,40,2026-03-19,REJECTED,500,,enquiry_archive,trip,,1,False,False,4778,
+900037,Mount Saint Michael's Secondary School,"Silversprings Hotel, Cork",True,15,2026-03-23,BOOKED,350,,enquiry_archive,trip,,1,False,False,4828,
+900038,Sacred Heart Secondary School Clonakilty,"Briary Gap, Macroom",True,42,2026-03-24,REJECTED,500,84.7,enquiry_archive,trip,,1,False,False,4668,old_export
+900039,Sacred Heart Secondary School Clonakilty,Virgin Media Park,True,67,2026-03-24,BOOKED,670,99.8,enquiry_archive,trip,67,1,False,False,,old_export
+900040,Skibbereen Community School,"Waterford Greenway, Dungarvan",True,32,2026-03-24,BOOKED,800,,enquiry_archive,trip,,1,False,False,4830,
+900041,Sacred Heart Secondary School Clonakilty,"Mansion House, Dublin",True,20,2026-03-26,QUOTED,950,609.5,enquiry_archive,trip,19,1,False,False,4754,old_export
+900042,Sacred Heart Secondary School Clonakilty,Gougane Barra,True,86,2026-03-26,REJECTED,850,115.2,enquiry_archive,trip,86,1,False,False,4839,old_export
+900043,Sacred Heart Secondary School Clonakilty,Gougane Barra,True,51,2026-03-26,QUOTED,1050,115.2,enquiry_archive,trip,51,2,False,False,4839,old_export
+900044,Sacred Heart Secondary School Clonakilty,Gougane Barra,True,60,2026-03-26,QUOTED,1200,115.2,enquiry_archive,trip,60,2,False,False,4839,old_export
+900045,Sacred Heart Secondary School Clonakilty,"Cork College Pitch, Mahon",True,40,2026-04-13,REJECTED,500,,enquiry_archive,trip,,1,False,False,4820,
+900046,Mount Saint Michael's Secondary School,"Sport Ireland National Indoor Arena, Blanchardstown, Dublin 15",True,19,2026-04-15,QUOTED,850,642.6,enquiry_archive,trip,19,1,False,False,4795,old_export
+900047,Mount Saint Michael's Secondary School,"Sport Ireland National Indoor Arena, Blanchardstown, Dublin 15",True,33,2026-04-15,QUOTED,1200,642.6,enquiry_archive,trip,33,1,False,False,4795,old_export
+900048,Rath National School,"College Corinthians, Cork",True,39,2026-04-16,BOOKED,520,,enquiry_archive,trip,,1,False,False,4864,
+900049,Mount Saint Michael's Secondary School,Banteer,True,33,2026-04-17,BOOKED,480,170.8,enquiry_archive,trip,,1,False,False,4973,old_export
+900050,Skibbereen Community School,"Stack Theatre, Cork",True,16,2026-04-20,BOOKED,350,,enquiry_archive,trip,,1,False,False,4992,
+900051,Glandore National School,Croke Park,True,22,2026-04-22,QUOTED,950,675.92,enquiry_archive,trip,19,1,False,False,4727,old_export
+900052,Rath National School,Leap,True,26,2026-04-24,BOOKED,160,39.9,enquiry_archive,trip,,1,False,False,4962,old_export
+900053,Sacred Heart Secondary School Clonakilty,Mitchelstown Caves,True,94,2026-04-24,BOOKED,1000,232.6,enquiry_archive,trip,86,1,False,False,4574,old_export
+900054,Skibbereen Community School,Cork City,True,40,2026-04-27,QUOTED,520,170.5,enquiry_archive,trip,,1,False,False,5053,old_export
+900055,Mount Saint Michael's Secondary School,Clon,True,22,2026-04-30,BOOKED,220,,enquiry_archive,trip,,1,False,False,5071,
+900056,Drinagh National School,Dunmanway swimming pool,True,50,2026-05-06,BOOKED,300,24.5,enquiry_archive,week,,1,False,False,4821,old_export
+900057,Mount Saint Michael's Secondary School,"MTSM, flight",False,22,2026-05-06,BOOKED,360,,enquiry_archive,trip,,1,False,False,4445,
+900058,Rathbarry National School,Darrara NS,True,39,2026-05-06,QUOTED,300,,enquiry_archive,trip,,1,False,False,4753,
+900059,Rathbarry National School,Darrara NS,True,39,2026-05-06,BOOKED,250,,enquiry_archive,trip,,1,False,False,4753,
+900060,St Patrick's Boys' National School Skibbereen,either Ballincollig or Ballygarven,True,22,2026-05-06,BOOKED,400,,enquiry_archive,trip,,1,False,False,5084,
+900061,Rathbarry National School,Darrara Clonakilty Agricultural College,False,39,2026-05-07,QUOTED,250,,enquiry_archive,trip,,1,False,False,4753,
+900062,Ardfield National School,Ardfield,True,35,2026-05-08,BOOKED,300,,enquiry_archive,trip,,1,False,False,5122,
+900063,Mount Saint Michael's Secondary School,Cobh Titanic Exhibition,True,44,2026-05-08,BOOKED,600,,enquiry_archive,trip,,1,False,False,4446,
+900064,Rathbarry National School,ODR Skibbereen,True,18,2026-05-08,BOOKED,200,,enquiry_archive,trip,,1,False,False,5057,
+900065,St Patrick's Boys' National School Skibbereen,the Michael Collins tour,True,26,2026-05-08,BOOKED,400,,enquiry_archive,trip,,1,False,False,5088,
+900066,Union Hall National School,Baltimore Fiddle Fair,True,70,2026-05-08,BOOKED,600,44.3,enquiry_archive,trip,86,2,False,False,5014,old_export
+900067,Skibbereen Community School,West Cork Secret,True,160,2026-05-11,REJECTED,1800,94.2,enquiry_archive,trip,55,1,False,False,4957,old_export
+900068,Mount Saint Michael's Secondary School,"Famine Centre, Skibbereen",True,23,2026-05-12,BOOKED,280,,enquiry_archive,trip,,1,False,False,4447,
+900069,Mount Saint Michael's Secondary School,"Famine Centre, Skibbereen",True,24,2026-05-12,QUOTED,250,,enquiry_archive,trip,,1,False,False,4447,
+900070,Mount Saint Michael's Secondary School,"The RDS, Ballsbridge, Dublin",True,14,2026-05-12,QUOTED,750,,enquiry_archive,trip,16,1,False,False,4971,
+900071,Mount Saint Michael's Secondary School,Clonakilty Black pudding factory,True,22,2026-05-13,BOOKED,400,,enquiry_archive,trip,,1,False,False,4448,
+900072,Mount Saint Michael's Secondary School,Skibbereen,True,52,2026-05-13,BOOKED,300,41.5,enquiry_archive,trip,,1,False,False,5060,old_export
+900073,Rath National School,Rosscarbery GAA,True,47,2026-05-13,BOOKED,350,39.1,enquiry_archive,trip,50,1,False,False,5110,old_export
+900074,Mount Saint Michael's Secondary School,"National Kart Center, T12H59R",True,70,2026-05-14,BOOKED,850,,enquiry_archive,trip,,1,False,False,5017,
+900075,Ardfield National School,Ballincarriga GAA,True,35,2026-05-18,BOOKED,300,,enquiry_archive,trip,,1,False,False,5162,
+900076,Glandore National School,Ballinacarriga pitch,True,47,2026-05-18,BOOKED,350,,enquiry_archive,trip,50,1,False,False,5005,
+900077,Glandore National School,Ballinacarriga pitch,True,40,2026-05-18,REJECTED,300,,enquiry_archive,trip,40,1,False,False,5005,
+900078,Bunscoil Fachtna,"UL, Limerick",True,29,2026-05-19,BOOKED,700,,enquiry_archive,trip,33,1,False,False,4829,
+900079,Mount Saint Michael's Secondary School,Gougane Barra,True,40,2026-05-19,BOOKED,500,113.5,enquiry_archive,trip,,1,False,False,5092,old_export
+900080,Abbeystrewry National School,,True,20,2026-05-20,BOOKED,260,,enquiry_archive,trip,,1,False,False,5132,
+900081,Ardfield National School,Science Blast UL,True,20,2026-05-21,QUOTED,550,,enquiry_archive,trip,19,1,False,False,4429,
+900082,Ardfield National School,Science Blast UL,True,20,2026-05-21,BOOKED,700,,enquiry_archive,trip,30,1,False,False,4429,
+900083,Ardfield National School,Science Blast UL,True,19,2026-05-21,BOOKED,550,,enquiry_archive,trip,,1,False,False,4429,
+900084,Drinagh National School,Drinagh NS,True,24,2026-05-21,BOOKED,300,,enquiry_archive,trip,,1,False,False,5151,
+900085,Naionra Preschool Skibbereen,Top of the Rock Drimolegue,True,48,2026-05-21,BOOKED,300,,enquiry_archive,trip,50,1,False,False,4858,
+900086,Castletownshend Mixed National School,,True,23,2026-05-22,QUOTED,250,,enquiry_archive,trip,,1,False,False,5130,
+900087,Castletownshend Mixed National School,,True,39,2026-05-22,QUOTED,300,,enquiry_archive,trip,,1,False,False,5130,
+900088,Castletownshend Mixed National School,"Cork City Sports, MTU, Cork",True,45,2026-05-28,QUOTED,520,,enquiry_archive,trip,40,1,False,False,4628,
+900089,Castletownshend Mixed National School,"Cork City Sports, MTU, Cork",True,45,2026-05-28,BOOKED,600,,enquiry_archive,trip,50,1,False,False,4628,
+900090,Mount Saint Michael's Secondary School,"Airtastic, Cork",True,60,2026-05-28,BOOKED,750,,enquiry_archive,trip,60,1,False,False,5066,
+900091,Naionra Preschool Skibbereen,Smugglers Cove Rosscarbery,True,52,2026-05-28,REJECTED,350,,enquiry_archive,trip,55,1,True,False,4858,
+900092,Naionra Preschool Skibbereen,Smugglers Cove Rosscarbery,True,52,2026-05-28,REJECTED,450,,enquiry_archive,trip,,1,True,False,4858,
+900093,Naionra Preschool Skibbereen,Smugglers Cove Rosscarbery,True,38,2026-05-28,BOOKED,300,,enquiry_archive,trip,,1,True,False,4858,
+900094,St Joseph's Convent of Mercy National School,Cork City Sports MTU,True,25,2026-05-28,BOOKED,450,,enquiry_archive,trip,30,1,False,False,5141,
+900095,St Patrick's Boys' National School Skibbereen,Cork City Sports boys,True,20,2026-05-28,BOOKED,400,,enquiry_archive,trip,,1,False,False,5256,
+900096,Drimoleague National School,Skibbereen courthouse,True,56,2026-05-29,BOOKED,300,,enquiry_archive,trip,,1,False,False,4441,
+900097,Reenascreena National Catholic School,Owenahincha beach,True,55,2026-06-02,QUOTED,400,18.8,enquiry_archive,trip,67,1,False,False,5240,old_export
+900098,Reenascreena National Catholic School,Owenahincha beach,True,55,2026-06-02,QUOTED,480,18.8,enquiry_archive,trip,86,1,False,False,5240,old_export
+900099,Bunscoil Fachtna,Skibbereen Sports Centre,True,51,2026-06-03,BOOKED,300,,enquiry_archive,trip,,1,False,False,4403,
+900100,Scoil na mBuachaillí,Zip IT,True,39,2026-06-03,REJECTED,500,,enquiry_archive,trip,,1,False,False,4961,
+900101,Scoil na mBuachaillí,Zip IT,True,28,2026-06-03,REJECTED,450,,enquiry_archive,trip,,1,False,False,4961,
+900102,Scoil na mBuachaillí,Zip IT,True,31,2026-06-03,BOOKED,450,,enquiry_archive,trip,,1,False,False,4961,
+900103,Bunscoil Fachtna,Ahamilla Clonakilty GAA,True,47,2026-06-04,BOOKED,280,,enquiry_archive,trip,,1,False,False,5224,
+900104,Rath National School,Clon GAA,True,45,2026-06-04,REJECTED,320,,enquiry_archive,trip,,1,False,False,5314,
+900105,Rath National School,Clon GAA,True,60,2026-06-04,BOOKED,380,,enquiry_archive,trip,,1,False,False,5314,
+900106,Scoil na mBuachaillí,,True,27,2026-06-04,REJECTED,500,,enquiry_archive,trip,,1,False,False,4857,
+900107,Scoil na mBuachaillí,Ahamilla,True,41,2026-06-04,QUOTED,200,10.2,enquiry_archive,trip,,1,False,False,5289,old_export
+900108,Castletownshend Mixed National School,Lifetime Lab,True,51,2026-06-05,BOOKED,650,,enquiry_archive,trip,,1,False,False,4733,
+900109,Skibbereen Community School,"GALLEYHEAD, CLONAKILTY",True,30,2026-06-05,BOOKED,380,,enquiry_archive,trip,,1,True,False,5286,
+900110,Rath National School,"Footgolf, Kinsale",True,60,2026-06-09,BOOKED,750,,enquiry_archive,trip,60,1,False,False,5096,
+900111,Rath National School,"Footgolf, Kinsale",True,63,2026-06-09,BOOKED,750,,enquiry_archive,trip,62,1,False,False,5096,
+900112,St Joseph's Convent of Mercy National School,Model farm road,True,7,2026-06-09,REJECTED,350,,enquiry_archive,trip,,1,True,False,5134,
+900113,St Joseph's Convent of Mercy National School,Model farm road,True,7,2026-06-09,REJECTED,150,,enquiry_archive,trip,,1,True,False,5134,
+900114,Gaelscoil Skibbereen,"Smugglers Cove, Ross",True,56,2026-06-10,QUOTED,375,38.0,enquiry_archive,trip,,1,False,False,4533,old_export
+900115,Bunscoil Fachtna,"The Top of the Rock, Drimoleague",True,41,2026-06-11,BOOKED,320,,enquiry_archive,trip,,1,False,False,4402,
+900116,Skibbereen Community School,BANTRY CINEMA,True,30,2026-06-12,BOOKED,350,58.2,enquiry_archive,trip,,1,True,False,5288,old_export
+900117,Glandore National School,MTU,True,38,2026-06-15,BOOKED,550,134.4,enquiry_archive,trip,40,1,False,False,4452,old_export
+900118,Lisavaird,Cobh,True,35,2026-06-15,BOOKED,520,,enquiry_archive,trip,,1,False,False,4666,
+900119,Scoil na mBuachaillí,Castlefreke,True,41,2026-06-15,QUOTED,320,17.7,enquiry_archive,trip,,1,False,False,5388,old_export
+900120,Scoil na mBuachaillí,Castlefreke,True,48,2026-06-15,BOOKED,320,17.7,enquiry_archive,trip,,1,False,False,5388,old_export
+900121,Drinagh National School,West Cork Secret in Kilbritian,True,77,2026-06-16,BOOKED,900,,enquiry_archive,trip,,1,False,False,5309,
+900122,Scoil na mBuachaillí,Owenahincha,True,28,2026-06-17,REJECTED,220,23.5,enquiry_archive,trip,28,1,False,False,5336,old_export
+900123,St Patrick's Boys' National School Skibbereen,"Airtastic, Little Island",True,61,2026-06-18,BOOKED,680,178.6,enquiry_archive,trip,,1,False,False,4642,old_export
+900124,Scoil na mBuachaillí,the Treehouse in Skibbereen,True,40,2026-06-29,BOOKED,300,65.3,enquiry_archive,trip,,1,False,False,5334,old_export
+900125,Gaelscoil Skibbereen,Baltimore Pool,True,19,2026-08-24,BOOKED,100,,enquiry_archive,trip,,1,False,False,5468,
+900126,Gaelscoil Skibbereen,Baltimore Pool,True,19,2026-08-27,REJECTED,100,,enquiry_archive,trip,,1,False,False,5468,
+900127,St Patrick's Boys' National School Skibbereen,Dunmanway Swimming Pool,True,30,2026-09-04,BOOKED,150,,enquiry_archive,week,,1,False,False,,
+900128,Ardfield National School,Swimming Pool Rosscarbery,True,55,2026-09-09,BOOKED,400,,enquiry_archive,week,55,1,False,True,5891,
+900129,Ardfield National School,Swimming Pool Rosscarbery,True,51,2026-09-09,QUOTED,375,,enquiry_archive,week,51,1,False,False,5891,
+900130,Skibbereen Community School,"Ahamilla, Clon",True,22,2026-09-11,QUOTED,250,63.1,enquiry_archive,trip,19,1,False,False,6022,old_export
+900131,Skibbereen Community School,Church by Ladies view,True,80,2026-09-17,BOOKED,1300,,enquiry_archive,trip,,1,False,True,6042,
+900132,Bunscoil Fachtna,Ballinacarriga,True,39,2026-09-21,BOOKED,300,,enquiry_archive,trip,,1,False,True,6060,
+900133,St Joseph's Convent of Mercy National School,Dunmanway GAA,True,33,2026-09-21,BOOKED,300,,enquiry_archive,trip,,1,False,True,6056,
+900134,Lisavaird,Clon RFC pitch,True,31,2026-09-23,BOOKED,250,,enquiry_archive,trip,,1,False,True,5980,
+900135,Rathbarry National School,Rathbarry N.S,True,13,2026-09-23,BOOKED,200,,enquiry_archive,trip,19,1,False,True,5956,
+900136,Bunscoil Fachtna,Clonakilty Rugby Club,True,52,2026-09-24,BOOKED,300,,enquiry_archive,trip,,1,False,True,5966,
+900137,Scoil na mBuachaillí,Clon RFC,True,94,2026-09-24,BOOKED,700,,enquiry_archive,trip,,1,False,True,6033,
+900138,Skibbereen Community School,"Laune Rangers GAA, Kerry, V93 H1KK",True,30,2026-09-24,BOOKED,600,,enquiry_archive,trip,,1,False,True,6096,
+900139,Skibbereen Community School,Fota Wildlife Park,True,74,2026-09-25,QUOTED,750,197.9,enquiry_archive,trip,67,1,False,False,6071,old_export
+900140,Mount Saint Michael's Secondary School,MICC Dunmanway,True,32,2026-09-29,BOOKED,280,,enquiry_archive,trip,,1,False,True,6070,
+900141,Mount Saint Michael's Secondary School,Crag Cave,True,80,2026-10-05,BOOKED,1250,,enquiry_archive,trip,86,1,False,True,6142,
+900142,Drimoleague National School,Kealkill parklands,True,17,2026-10-08,BOOKED,220,,enquiry_archive,trip,19,1,False,True,6081,
+900143,Drimoleague National School,Kealkill parklands,True,17,2026-10-08,QUOTED,200,,enquiry_archive,trip,16,1,False,False,6081,
+900144,Glandore National School,Skibbereen,True,43,2026-10-08,BOOKED,300,27.0,enquiry_archive,trip,,1,False,True,6002,old_export
+900145,Mount Saint Michael's Secondary School,Dzogchen Beara,True,32,2026-10-08,BOOKED,550,213.4,enquiry_archive,trip,,1,False,True,6083,old_export
+900146,Scoil na mBuachaillí,"The Warren, Rosscarbery",True,65,2026-10-09,BOOKED,350,,enquiry_archive,trip,,1,False,True,,
+900147,Skibbereen Community School,The Warren Rosscarbery,True,16,2026-10-09,BOOKED,180,39.4,enquiry_archive,trip,,1,False,True,6085,old_export
+900148,Bunscoil Fachtna,Enniskeane,True,22,2026-10-12,BOOKED,250,,enquiry_archive,trip,,1,False,True,6198,
+900149,Ardfield National School,Ballincarriga NS,True,22,2026-10-13,BOOKED,250,,enquiry_archive,trip,,1,False,True,6221,
+900150,St Joseph's Convent of Mercy National School,Ballincarriga GAA,True,27,2026-10-13,BOOKED,300,,enquiry_archive,trip,30,1,False,True,6210,
+900151,Mount Saint Michael's Secondary School,"Mount Mercy college, Cork",True,61,2026-10-14,BOOKED,700,126.9,enquiry_archive,trip,,1,False,True,6102,old_export
+900152,Mount Saint Michael's Secondary School,the University of Limerick,True,55,2026-10-15,BOOKED,900,349.5,enquiry_archive,trip,,1,False,True,6052,old_export
+900153,Mount Saint Michael's Secondary School,the University of Limerick,True,44,2026-10-15,QUOTED,780,349.5,enquiry_archive,trip,40,1,False,False,6052,old_export
+900154,Mount Saint Michael's Secondary School,The Clonakilty Park Hotel,True,50,2026-10-15,QUOTED,300,26.6,enquiry_archive,trip,,1,False,False,6191,old_export
+900155,Skibbereen Community School,Ballymaloe Cookery School,True,42,2026-10-15,BOOKED,650,242.6,enquiry_archive,trip,,1,False,True,6218,old_export
+900156,Bunscoil Fachtna,"ODR, Skibb",True,20,2026-10-16,BOOKED,200,,enquiry_archive,trip,,1,False,True,6219,
+900157,Mount Saint Michael's Secondary School,"Mount Mercy college, Cork",True,40,2026-10-16,BOOKED,500,126.9,enquiry_archive,trip,,1,False,True,6102,old_export
+900158,St Patrick's Boys' National School Skibbereen,Dunmanway GAA,True,25,2026-10-16,BOOKED,250,,enquiry_archive,trip,,1,False,True,6268,
+900159,Ardfield National School,Show Grounds Clonakilty,False,40,2026-10-19,BOOKED,200,,enquiry_archive,trip,,1,False,True,6275,
+900160,Rath National School,"Uilinn Centre, Skibb",True,33,2026-10-20,BOOKED,150,,enquiry_archive,trip,,1,False,True,6028,
+900161,Rath National School,"Uilinn Centre, Skibb",True,33,2026-10-21,BOOKED,150,,enquiry_archive,trip,,1,False,True,6028,
+900162,Mount Saint Michael's Secondary School,"Ballyhass, Mallow P51N990",True,64,2026-10-22,QUOTED,1400,178.9,enquiry_archive,trip,61,1,False,False,,old_export
+900163,Skibbereen Community School,"Ballineen, Derrigra, County Cork, P47 E863",True,33,2026-10-23,BOOKED,300,,enquiry_archive,trip,,1,False,True,6299,
+900164,Mount Saint Michael's Secondary School,Colasite Mhuire T23 WN77,True,28,2026-11-03,BOOKED,450,,enquiry_archive,trip,33,1,False,True,6233,
+900165,St Joseph's Convent of Mercy National School,Dunmanway swimming pool,True,74,2026-11-03,BOOKED,500,52.4,enquiry_archive,week,,1,False,True,6032,old_export
+900166,St Patrick's Boys' National School Skibbereen,Dunmanway swimming pool,True,59,2026-11-04,BOOKED,380,,enquiry_archive,week,60,1,False,True,6040,
+900167,Drimoleague National School,Dunmanway Swimming Pool,True,63,2026-11-05,BOOKED,400,,enquiry_archive,week,,1,False,True,6041,
+900168,Skibbereen Community School,"Ballyvoloon, Cobh, P24 NX48",True,33,2026-11-05,BOOKED,500,,enquiry_archive,trip,,1,False,True,6307,
+900169,Lisavaird NS,the Celtic Ross,False,50,2026-11-06,BOOKED,275,,enquiry_archive,week,50,1,False,False,5937,
+900170,Mount Saint Michael's Secondary School,MTU Athletics,True,54,2026-11-11,QUOTED,650,125.2,enquiry_archive,trip,55,1,False,False,,old_export
+900171,Rath National School,Drimoleague Top of the Rock,True,100,2026-11-11,BOOKED,600,,enquiry_archive,trip,50,2,False,True,6270,
+900172,Rath National School,Drimoleague Top of the Rock,True,111,2026-11-11,QUOTED,700,,enquiry_archive,trip,,1,False,False,6270,
+900173,Mount Saint Michael's Secondary School,MICC Dunmanway,True,32,2026-11-12,BOOKED,280,,enquiry_archive,trip,,1,False,True,6202,
+900174,Mount Saint Michael's Secondary School,MICC Dunmanway,True,32,2026-11-16,BOOKED,280,,enquiry_archive,trip,,1,False,True,6202,
+900175,Skibbereen Community School,"Toughbaun, P47 VX78",True,33,2026-11-16,BOOKED,230,,enquiry_archive,trip,,1,False,True,6308,
+900176,Mount Saint Michael's Secondary School,Gaelcholáiste Mhuire T23 WN77,True,32,2026-11-17,QUOTED,450,,enquiry_archive,trip,,1,False,False,,
+900177,Skibbereen Community School,Macroom,True,33,2026-11-17,BOOKED,380,113.7,enquiry_archive,trip,,1,False,True,6456,old_export
+900178,Mount Saint Michael's Secondary School,Dunmanway GAA,True,33,2026-11-18,BOOKED,280,,enquiry_archive,trip,,1,False,True,6472,
+900179,Skibbereen Community School,Mugrave Park Tramore Road,True,41,2026-11-19,BOOKED,520,161.8,enquiry_archive,trip,,1,False,True,6448,old_export
+900180,Skibbereen Community School,Mugrave Park Tramore Road,True,60,2026-11-19,BOOKED,700,161.8,enquiry_archive,trip,,1,False,True,6448,old_export
+900181,Skibbereen Community School,Mugrave Park Tramore Road,True,52,2026-11-19,BOOKED,650,161.8,enquiry_archive,trip,,1,False,True,6448,old_export
+900182,Lisavaird,Cork City Hall,True,79,2026-11-24,BOOKED,850,,enquiry_archive,trip,86,1,False,True,6366,
+900183,Skibbereen Community School,"Dr Crokes GAA Club, Lewis Road, Ballydribbeen, Killarney",True,48,2026-11-25,BOOKED,700,198.6,enquiry_archive,trip,50,1,False,True,6503,old_export
+900184,Skibbereen Community School,Kerry centre of excellence,True,52,2026-11-25,BOOKED,780,,enquiry_archive,trip,,1,False,True,6503,
+900185,Skibbereen Community School,Midleton GAA Astroturf pitch,True,33,2026-11-27,BOOKED,480,209.49,enquiry_archive,trip,,1,False,True,6514,old_export
+900186,Skibbereen Community School,St Als College Carrigtohill,True,47,2026-11-30,BOOKED,680,,enquiry_archive,trip,,1,False,True,6513,
+900187,Skibbereen Community School,"Pairc Ui Chaoimh, Cork",True,48,2026-11-30,BOOKED,600,173.4,enquiry_archive,trip,,1,False,True,6529,old_export
+900188,Skibbereen Community School,Bishopstown GAA,True,33,2026-11-30,BOOKED,450,154.7,enquiry_archive,trip,,1,False,True,6518,old_export
+900189,Skibbereen Community School,Ballydehob,True,23,2026-12-01,BOOKED,200,33.3,enquiry_archive,trip,,1,True,True,6536,old_export
+900190,Skibbereen Community School,Mallow GAA,True,32,2026-12-01,BOOKED,500,202.0,enquiry_archive,trip,,1,False,True,6537,old_export
+900191,Lisavaird,Sacred Heart Clonakilty,True,15,2026-12-02,BOOKED,150,,enquiry_archive,trip,,1,False,True,6443,
+900192,Mount Saint Michael's Secondary School,Banteer,True,33,2026-12-02,BOOKED,480,170.8,enquiry_archive,trip,,1,False,True,6567,old_export
+900193,Mount Saint Michael's Secondary School,The Clonakilty Blackpudding Factory,True,48,2026-12-03,BOOKED,300,,enquiry_archive,trip,50,1,False,True,6372,
+900194,Mount Saint Michael's Secondary School,Cork City,True,60,2026-12-03,QUOTED,650,131.2,enquiry_archive,trip,55,1,False,False,6516,old_export
+900195,Mount Saint Michael's Secondary School,Cork City,True,60,2026-12-03,BOOKED,700,131.2,enquiry_archive,trip,60,1,False,True,6516,old_export
+900196,Mount Saint Michael's Secondary School,Cork City,True,60,2026-12-03,QUOTED,750,131.2,enquiry_archive,trip,67,1,False,False,6516,old_export
+900197,Mount Saint Michael's Secondary School,Alcon Manufacturing plant in Bishopstown in Cork T12RX79,True,32,2026-12-04,BOOKED,450,,enquiry_archive,trip,,1,False,True,6516,
+900198,Skibbereen Community School,Rosscarbery,True,52,2026-12-04,BOOKED,300,39.4,enquiry_archive,trip,,1,False,True,6553,old_export
+900199,Ardfield National School,Drinagh Astro,True,32,2026-12-07,REJECTED,280,,enquiry_current,trip,33,1,False,False,6531,
+900200,Mount Saint Michael's Secondary School,Mallow GAA Sports Complex,True,32,2026-12-08,BOOKED,500,175.8,enquiry_archive,trip,,1,False,True,6590,old_export
+900201,Mount Saint Michael's Secondary School,Mallow GAA Sports Complex,True,28,2026-12-08,QUOTED,480,175.8,enquiry_archive,trip,,1,False,False,6590,old_export
+900202,Mount Saint Michael's Secondary School,"Banteer community sports field, P51 P206",True,31,2026-12-08,BOOKED,480,170.8,enquiry_current,trip,,1,False,False,6528,old_export
+900203,St Patrick's Boys' National School Skibbereen,Clonakilty Rugby Pitch,True,18,2026-12-08,BOOKED,220,60.6,enquiry_current,trip,,1,False,False,6593,old_export
+900204,Mount Saint Michael's Secondary School,"Cork, North Main Street",True,80,2026-12-10,BOOKED,850,135.4,enquiry_archive,trip,,1,False,True,6209,old_export
+900205,Mount Saint Michael's Secondary School,Mahon Point,True,80,2026-12-10,BOOKED,850,140.1,enquiry_archive,trip,,1,False,True,6209,old_export
+900206,Ardfield National School,Drinagh Astro,True,37,2026-12-11,BOOKED,300,,enquiry_current,trip,,1,False,False,6531,
+900207,Mount Saint Michael's Secondary School,"Mahon Point and The Marina Market, Cork",True,86,2026-12-11,BOOKED,950,144.6,enquiry_current,trip,,1,False,False,6573,old_export
+900208,Union Hall National School,Skibbereen library,True,39,2026-12-11,BOOKED,200,21.6,enquiry_current,trip,,1,False,False,6481,old_export
+900209,Ardfield National School,Rossmore Theatre,True,28,2026-12-16,BOOKED,250,,enquiry_current,trip,,1,False,False,6531,
+900210,Ardfield National School,Rossmore Theatre,True,74,2026-12-17,BOOKED,600,,enquiry_current,trip,,1,False,False,6531,
+900211,Skibbereen Community School,1st,True,27,2026-12-17,BOOKED,480,,enquiry_current,trip,,1,False,False,6502,
+900212,Skibbereen Community School,Cinemax Bantry,True,160,2026-12-18,BOOKED,1200,58.71,enquiry_current,trip,,3,True,False,6501,old_export
+900213,Castletownshend Mixed National School,Dunmanway Swimming Pool,True,49,2027-01-07,BOOKED,375,60.2,enquiry_archive,week,53,1,False,True,6180,old_export
+900214,Leap National School,,True,43,2027-01-07,BOOKED,350,,enquiry_archive,week,50,1,False,True,6095,
+900215,Leap National School,,True,43,2027-01-07,QUOTED,300,,enquiry_archive,week,41,1,False,False,6095,
+900216,Ardfield National School,Celtic Ross Hotel,True,60,2027-01-11,BOOKED,450,,enquiry_archive,week,61,1,False,True,5891,
+900217,St Patrick's Boys' National School Skibbereen,Baltimore Swimming Pool,True,90,2027-01-12,BOOKED,400,25.9,enquiry_archive,week,,1,False,True,6140,old_export
+900218,Ardfield National School,Celtic Ross Hotel,True,55,2027-01-13,QUOTED,400,,enquiry_archive,week,55,1,False,False,,
+900219,Skibbereen Community School,Cork Airport,True,57,2027-01-30,QUOTED,1200,155.6,enquiry_current,trip,,1,False,False,6571,old_export
+900220,Gaelscoil Skibbereen,Baltimore Swimming Pool 1st,True,35,2027-02-04,QUOTED,400,,enquiry_current,week,,1,False,False,6523,
+900221,Skibbereen Community School,Cork Airport,True,44,2027-02-09,QUOTED,1100,155.6,enquiry_current,trip,,1,False,False,6576,old_export
+900222,Caheragh National School,Dunmanway Swimming Pool,True,39,2027-03-03,BOOKED,400,37.4,enquiry_archive,week,,1,True,True,6119,old_export
+900223,Union Hall National School,Baltimore Pool,True,27,2027-04-15,BOOKED,420,44.3,enquiry_archive,week,,1,False,True,6064,old_export
+900224,Ardfield National School,Oysterhaven Activity Centre,True,27,2027-05-31,BOOKED,450,100.2,enquiry_current,trip,30,1,False,False,6511,old_export
+900225,Lisavaird,"Trabeg Sports Centre, South Douglas Road Cork",True,79,2027-06-04,BOOKED,900,,enquiry_archive,trip,,1,False,True,6421,
