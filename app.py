@@ -1,0 +1,130 @@
+import os
+from datetime import date
+
+import pandas as pd
+import streamlit as st
+from dotenv import load_dotenv
+
+import engine
+
+load_dotenv()
+
+st.set_page_config(page_title="Coach Quote Price Assistant", page_icon="🚌", layout="wide")
+
+
+
+@st.cache_data
+def get_history() -> pd.DataFrame:
+    return engine.load_history()
+
+
+def name_options(df: pd.DataFrame, name_col: str, key_col: str) -> list[str]:
+    """One entry per place (the old export and the sheets spell the same school differently),
+    most-used first, shown by its commonest short name."""
+    df = df[df[key_col] != ""]
+    short = df[name_col].map(lambda x: str(x).split(",")[0].strip())
+    names = short.groupby(df[key_col]).agg(lambda s: s.mode().iat[0])
+    return [names[k] for k in df[key_col].value_counts().index]
+
+
+history = get_history()
+schools = name_options(history, "pickup_location", "school_key")
+destinations = name_options(history, "dropoff_location", "dest_key")
+
+
+def combo(label: str, options: list[str], key: str) -> str:
+    """Select from history, or type a new value (when this Streamlit supports it)."""
+    try:
+        value = st.selectbox(label, options, index=None, accept_new_options=True,
+                             placeholder="Select or type...", key=key)
+    except TypeError:
+        value = st.selectbox(label, options, key=key)
+    return value or ""
+
+
+# ----------------------------------------------------------------- sidebar
+with st.sidebar:
+    st.header("Settings")
+    api_key = os.getenv("OPENAI_API_KEY", "").strip()
+    if api_key:
+        # Kept server-side: never put it in a widget, or it is sent to the browser.
+        st.caption("OpenAI key: set on the server.")
+    else:
+        api_key = st.text_input("OpenAI API key", type="password",
+                                help="Or set OPENAI_API_KEY in a .env file.")
+    model = st.text_input("Model", value=os.getenv("OPENAI_MODEL", "gpt-4o"))
+    top_n = st.slider("Past quotes sent to OpenAI", 10, 80, 40, step=5)
+    by_source = history["source"].value_counts()
+    st.caption(f"History loaded: {len(history)} priced quotes "
+               f"({by_source.get('school_system', 0)} from the school system, "
+               f"{len(history) - by_source.get('school_system', 0)} from the enquiry sheets). "
+               "Only trip details and prices are sent to OpenAI, never emails or phone numbers.")
+
+# -------------------------------------------------------------------- form
+st.title("🚌 Coach Quote Price Assistant")
+st.write("Enter the trip details to get a suggested quote based on past quotes.")
+
+col1, col2 = st.columns(2)
+with col1:
+    school = combo("Pick-up (school)", schools, "school")
+    destination = combo("Drop-off (destination)", destinations, "destination")
+    travel_date = st.date_input("Travel date", value=date.today())
+    round_trip = st.checkbox("Round trip", value=True)
+with col2:
+    passengers = st.number_input("Passengers (students + teachers)", min_value=1, max_value=300, value=30)
+    distance_km = st.number_input("Total distance (km, whole booking)", min_value=1.0, max_value=3000.0,
+                                  value=50.0, step=1.0,
+                                  help="Total driven distance. For a round trip, include both legs.")
+    extra_stops = st.number_input("Extra stops", min_value=0, max_value=10, value=0)
+    notes = st.text_input("Special requests (optional)", placeholder="e.g. wheelchair access, sports gear")
+
+go = st.button("Calculate price", type="primary", disabled=not (school and destination))
+
+# ------------------------------------------------------------------ result
+if go:
+    req = engine.TripRequest(
+        school=school, destination=destination, passengers=int(passengers),
+        distance_km=float(distance_km), round_trip=round_trip, travel_date=travel_date,
+        extra_stops=int(extra_stops), notes=notes,
+    )
+    refs = engine.retrieve(history, req, top_n=top_n)
+    baseline = engine.fallback_estimate(refs, req)
+    school_history = refs[refs["same_school"]]
+    n_same = int(refs["same_school"].sum())
+    n_dest = int((refs["dest_match"] == "same").sum())
+
+    st.divider()
+    st.caption(f"Coach class: **{req.coach}** · {n_same} past quotes for this school · "
+               f"{n_dest} past quotes to this destination (within the selected set)")
+
+    result = None
+    if api_key:
+        with st.spinner("Asking OpenAI..."):
+            try:
+                result = engine.ask_openai(engine.build_user_message(req, refs, baseline), api_key, model)
+            except Exception as exc:  # network, auth, bad JSON...
+                cause = f" ({exc.__cause__})" if exc.__cause__ else ""
+                st.error(f"OpenAI request failed: {exc}{cause}")
+    else:
+        st.info("No OpenAI API key set, showing only the code-only estimate. Add a key in the sidebar.")
+
+    left, right = st.columns(2)
+    if result:
+        final = engine.apply_price_ending(result["suggested_price"], school_history)
+        left.metric("Suggested price", f"€{final}")
+        right.metric("Confidence", result["confidence"].capitalize())
+        st.write(f"**Why:** {result['reasoning']}")
+        if baseline is not None:
+            st.caption(f"Code-only estimate (median of comparable trips): €{baseline}. "
+                       f"OpenAI raw answer before rounding: €{result['suggested_price']}.")
+    elif baseline is not None:
+        left.metric("Code-only estimate", f"€{engine.apply_price_ending(baseline, school_history)}")
+
+    used = set(result["reference_trip_ids"]) if result else set()
+    table = refs[["id", "pickup_location", "dropoff_location", "passengers", "seats", "distance_km",
+                  "round_trip", "status", "price", "price_unit", "travel_date", "source", "score"]].copy()
+    table.insert(0, "used", table["id"].isin(used))
+    table["travel_date"] = table["travel_date"].dt.date
+    table["score"] = table["score"].round(1)
+    st.subheader("Past quotes considered")
+    st.dataframe(table, width="stretch", hide_index=True)
