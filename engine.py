@@ -131,18 +131,21 @@ class TripRequest:
     travel_date: date
     extra_stops: int = 0
     notes: str = ""
+    vehicle_choice: int | None = None  # seats picked by the user; None = smallest that fits
 
     @property
     def vehicle_seats(self) -> int:
-        return vehicles_for(self.passengers)[0]
+        return self.vehicle_choice or vehicles_for(self.passengers)[0]
 
     @property
     def vehicles(self) -> int:
+        if self.vehicle_choice:
+            return max(1, math.ceil(self.passengers / self.vehicle_choice))
         return vehicles_for(self.passengers)[1]
 
     @property
     def coach(self) -> str:
-        seats, n = vehicles_for(self.passengers)
+        seats, n = self.vehicle_seats, self.vehicles
         return f"{seats}-seater" if n == 1 else f"{n} x {seats}-seater"
 
 
@@ -211,6 +214,7 @@ def build_user_message(req: TripRequest, refs: pd.DataFrame, fallback: int | Non
         "passengers": req.passengers,
         "vehicle_seats_needed": req.vehicle_seats,
         "vehicles_needed": req.vehicles,
+        "vehicle_chosen_by_user": req.vehicle_choice is not None,
         "fleet_seat_sizes": FLEET,
         "distance_km": round(req.distance_km, 1),
         "round_trip": req.round_trip,

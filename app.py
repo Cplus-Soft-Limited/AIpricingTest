@@ -106,6 +106,11 @@ if school and destination and st.session_state.get("trip_key") != trip_key:
 
 with col2:
     passengers = st.number_input("Passengers (students + teachers)", min_value=1, max_value=300, value=30)
+    vehicle_choice = st.selectbox(
+        "Vehicle size", [None] + engine.FLEET,
+        format_func=lambda s: "Automatic (smallest that fits)" if s is None else f"{s} seats",
+        help="Leave on Automatic to use the smallest fleet vehicle that fits the group. "
+             "Pick a size to price a bigger or smaller vehicle, for example a 59-seater for 30 people.")
     distance_km = st.number_input("Total distance (km, whole booking)", min_value=1.0, max_value=3000.0,
                                   step=1.0, key="distance_km",
                                   help="Filled in automatically when you pick the school and destination. "
@@ -122,7 +127,7 @@ if go:
     req = engine.TripRequest(
         school=school, destination=destination, passengers=int(passengers),
         distance_km=float(distance_km), round_trip=round_trip, travel_date=travel_date,
-        extra_stops=int(extra_stops), notes=notes,
+        extra_stops=int(extra_stops), notes=notes, vehicle_choice=vehicle_choice,
     )
     refs = engine.retrieve(history, req, top_n=top_n)
     baseline = engine.fallback_estimate(refs, req)
@@ -131,7 +136,8 @@ if go:
     n_dest = int((refs["dest_match"] == "same").sum())
 
     st.divider()
-    st.caption(f"Vehicle needed: **{req.coach}** (smallest in the fleet that fits {req.passengers}) · "
+    why = "chosen" if vehicle_choice else f"smallest in the fleet that fits {req.passengers}"
+    st.caption(f"Vehicle priced: **{req.coach}** ({why}) · "
                f"{n_same} past quotes for this school · "
                f"{n_dest} past quotes to this destination (within the selected set)")
 

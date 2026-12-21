@@ -16,7 +16,7 @@ Each reference was pre-selected and pre-ranked by the system (best first) and co
 Trust these computed fields. Do not re-derive them.
 
 THE FLEET
-new_trip lists the company's vehicle sizes in fleet_seat_sizes (seats). vehicle_seats_needed is the smallest of them that fits the group, and vehicles_needed is how many (more than 1 only when the group is bigger than the biggest vehicle). Price the trip for that vehicle. Vehicles within a few seats of each other (for example 49, 51 and 53) are practically the same coach; a clearly bigger or smaller vehicle costs more or less.
+new_trip lists the company's vehicle sizes in fleet_seat_sizes (seats). vehicle_seats_needed is the smallest of them that fits the group, and vehicles_needed is how many (more than 1 only when the group is bigger than the biggest vehicle). If vehicle_chosen_by_user is true, the manager picked that vehicle on purpose (for example a 59-seater for 30 people), so price for it even though a smaller one would fit: a bigger vehicle costs more than the same trip with a smaller one. Price the trip for that vehicle. Vehicles within a few seats of each other (for example 49, 51 and 53) are practically the same coach; a clearly bigger or smaller vehicle costs more or less.
 
 Status tells you how the school reacted to the price:
 - COMPLETED / BOOKED / ACCEPTED = accepted. Strongest evidence.
