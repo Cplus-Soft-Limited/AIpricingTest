@@ -8,7 +8,7 @@ Streamlit app that suggests a coach quote price from past quotes (`data/Total_qu
 .\.venv\Scripts\streamlit run app.py
 ```
 
-Set your key in the sidebar, or copy `.env.example` to `.env` and fill in `OPENAI_API_KEY`.
+Copy `.env.example` to `.env` and fill in `OPENAI_API_KEY`. The app has no key box: the key stays on the server.
 
 ## Data
 
@@ -71,7 +71,7 @@ Vercel cannot run Streamlit, so this is set up for Render (Railway works the sam
    `data/Total_quotations_lead.csv` and `data/enquiries_clean.csv`, and those do go in the repo,
    which is why it must be private.
 2. In Render: New, Blueprint, pick the repo. It reads `render.yaml`.
-3. When asked, set `OPENAI_API_KEY`. Never write it into a file. (Or leave it unset and paste a key in the sidebar.)
+3. Set `OPENAI_API_KEY` (Render: environment variable; Streamlit Cloud: Settings, Secrets). Never write it into a file.
 4. Share the Render URL with the team. The site has no login, so anyone with the link can open it.
 
 On Railway: same repo, start command

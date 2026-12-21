@@ -51,13 +51,15 @@ def combo(label: str, options: list[str], key: str) -> str:
 # ----------------------------------------------------------------- sidebar
 with st.sidebar:
     st.header("Settings")
+    # The key lives on the server only (Streamlit Secrets when hosted, .env when run locally).
+    # Never put it in a widget: widget values are sent to the browser.
     api_key = os.getenv("OPENAI_API_KEY", "").strip()
-    if api_key:
-        # Kept server-side: never put it in a widget, or it is sent to the browser.
-        st.caption("OpenAI key: set on the server.")
-    else:
-        api_key = st.text_input("OpenAI API key", type="password",
-                                help="Or set OPENAI_API_KEY in a .env file.")
+    if not api_key:
+        try:
+            api_key = str(st.secrets.get("OPENAI_API_KEY", "")).strip()
+        except Exception:  # no secrets file (local run without one)
+            api_key = ""
+    st.caption("OpenAI key: set on the server." if api_key else "OpenAI key: not set on the server.")
     model = st.text_input("Model", value=os.getenv("OPENAI_MODEL", "gpt-4o"))
     top_n = st.slider("Past quotes sent to OpenAI", 10, 80, 40, step=5)
     by_source = history["source"].value_counts()
@@ -142,7 +144,8 @@ if go:
                 cause = f" ({exc.__cause__})" if exc.__cause__ else ""
                 st.error(f"OpenAI request failed: {exc}{cause}")
     else:
-        st.info("No OpenAI API key set, showing only the code-only estimate. Add a key in the sidebar.")
+        st.info("No OpenAI API key is set on the server, so only the code-only estimate is shown. "
+                "Add OPENAI_API_KEY to the app's Secrets (or to .env when running locally).")
 
     left, right = st.columns(2)
     if result:
