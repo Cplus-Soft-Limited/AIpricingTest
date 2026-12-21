@@ -77,7 +77,15 @@ with col1:
     school = combo("Pick-up (school)", schools, "school")
     destination = combo("Drop-off (destination)", destinations, "destination")
     travel_date = st.date_input("Travel date", value=date.today())
-    round_trip = st.checkbox("Round trip", value=True)
+# Hidden for now at the client's request: every trip is priced as a round trip, with the
+# vehicle chosen automatically, no extra stops and no special requests.
+# To bring the boxes back, restore the widgets (see git history) and remove these four lines.
+round_trip = True
+vehicle_choice = None
+extra_stops = 0
+notes = ""
+
+
 def auto_distance(school: str, destination: str, round_trip: bool) -> tuple[float | None, str]:
     """Whole-booking distance for the picked places, and where it came from.
     Past quotes first (same school and destination), otherwise the map."""
@@ -106,19 +114,12 @@ if school and destination and st.session_state.get("trip_key") != trip_key:
 
 with col2:
     passengers = st.number_input("Passengers (students + teachers)", min_value=1, max_value=300, value=30)
-    vehicle_choice = st.selectbox(
-        "Vehicle size", [None] + engine.FLEET,
-        format_func=lambda s: "Automatic (smallest that fits)" if s is None else f"{s} seats",
-        help="Leave on Automatic to use the smallest fleet vehicle that fits the group. "
-             "Pick a size to price a bigger or smaller vehicle, for example a 59-seater for 30 people.")
     distance_km = st.number_input("Total distance (km, whole booking)", min_value=1.0, max_value=3000.0,
                                   step=1.0, key="distance_km",
                                   help="Filled in automatically when you pick the school and destination. "
                                        "You can overwrite it. For a round trip it includes both legs.")
     if st.session_state.get("distance_note"):
         st.caption(st.session_state["distance_note"])
-    extra_stops = st.number_input("Extra stops", min_value=0, max_value=10, value=0)
-    notes = st.text_input("Special requests (optional)", placeholder="e.g. wheelchair access, sports gear")
 
 go = st.button("Calculate price", type="primary", disabled=not (school and destination))
 
