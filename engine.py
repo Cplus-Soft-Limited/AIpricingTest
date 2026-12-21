@@ -81,6 +81,27 @@ def load_history(path: Path = DATA_PATH, enquiries_path: Path = ENQUIRIES_PATH) 
     return df.reset_index(drop=True)
 
 
+def known_one_way_km(history: pd.DataFrame, school: str, destination: str) -> tuple[float | None, int]:
+    """One-way distance for a school and destination we have quoted before, and how many past
+    quotes it is based on. History stores the whole booking, so a round trip is halved."""
+    h = history[(history["school_key"] == place_key(school)) & (history["dest_key"] == place_key(destination))
+                & history["distance_km"].notna()]
+    if h.empty:
+        return None, 0
+    one_way = h["distance_km"] / np.where(h["round_trip"], 2, 1)
+    return float(one_way.median()), len(h)
+
+
+def full_place_name(history: pd.DataFrame, name: str, name_col: str, key_col: str) -> str:
+    """The longest-used full address for a place (better for a map lookup than the short name
+    shown in the dropdown). A place never quoted before is returned as typed."""
+    h = history[history[key_col] == place_key(name)]
+    if h.empty:
+        return name
+    old = h[h["source"] == "school_system"]  # these carry the full map address
+    return str((old if len(old) else h)[name_col].mode().iat[0])
+
+
 # --------------------------------------------------------------- retrieval
 @dataclass
 class TripRequest:

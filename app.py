@@ -5,6 +5,7 @@ import pandas as pd
 import streamlit as st
 from dotenv import load_dotenv
 
+import distance
 import engine
 
 load_dotenv()
@@ -12,10 +13,15 @@ load_dotenv()
 st.set_page_config(page_title="Coach Quote Price Assistant", page_icon="🚌", layout="wide")
 
 
-
 @st.cache_data
 def get_history() -> pd.DataFrame:
     return engine.load_history()
+
+
+@st.cache_data(ttl=7 * 24 * 3600, show_spinner=False)
+def map_km(origin: str, destination: str) -> float:
+    """One-way road distance from the map. A failure raises, so it is not cached."""
+    return distance.road_km(origin, destination)
 
 
 def name_options(df: pd.DataFrame, name_col: str, key_col: str) -> list[str]:
@@ -70,11 +76,40 @@ with col1:
     destination = combo("Drop-off (destination)", destinations, "destination")
     travel_date = st.date_input("Travel date", value=date.today())
     round_trip = st.checkbox("Round trip", value=True)
+def auto_distance(school: str, destination: str, round_trip: bool) -> tuple[float | None, str]:
+    """Whole-booking distance for the picked places, and where it came from.
+    Past quotes first (same school and destination), otherwise the map."""
+    one_way, n = engine.known_one_way_km(history, school, destination)
+    source = f"Distance taken from {n} past quote{'s' if n != 1 else ''} for this school and destination."
+    if one_way is None:
+        try:
+            one_way = map_km(engine.full_place_name(history, school, "pickup_location", "school_key"),
+                             engine.full_place_name(history, destination, "dropoff_location", "dest_key"))
+            source = "Distance worked out from the map (road distance, please check it)."
+        except distance.DistanceError:
+            return None, "Could not work out the distance for these places, please type it."
+    return round(one_way * (2 if round_trip else 1)), source
+
+
+# Fill the distance when the school, destination or round-trip choice changes. The box stays
+# editable: a typed value is kept until one of those three changes again.
+st.session_state.setdefault("distance_km", 50.0)
+trip_key = (school, destination, round_trip)
+if school and destination and st.session_state.get("trip_key") != trip_key:
+    st.session_state["trip_key"] = trip_key
+    with st.spinner("Working out the distance..."):
+        km, st.session_state["distance_note"] = auto_distance(school, destination, round_trip)
+    if km:
+        st.session_state["distance_km"] = float(min(max(km, 1), 3000))
+
 with col2:
     passengers = st.number_input("Passengers (students + teachers)", min_value=1, max_value=300, value=30)
     distance_km = st.number_input("Total distance (km, whole booking)", min_value=1.0, max_value=3000.0,
-                                  value=50.0, step=1.0,
-                                  help="Total driven distance. For a round trip, include both legs.")
+                                  step=1.0, key="distance_km",
+                                  help="Filled in automatically when you pick the school and destination. "
+                                       "You can overwrite it. For a round trip it includes both legs.")
+    if st.session_state.get("distance_note"):
+        st.caption(st.session_state["distance_note"])
     extra_stops = st.number_input("Extra stops", min_value=0, max_value=10, value=0)
     notes = st.text_input("Special requests (optional)", placeholder="e.g. wheelchair access, sports gear")
 

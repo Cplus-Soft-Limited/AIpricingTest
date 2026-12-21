@@ -37,6 +37,15 @@ Things the parser decides, so check them if a result looks odd:
 - Free trips, per-seat prices and train tickets are skipped. Weekly swimming prices are kept and marked `week`.
 - Distance is copied from the school-system export when the same school and destination is in it, otherwise left blank.
 
+## Distance
+
+The distance box fills itself when the school, destination or "Round trip" changes, and can still be
+overwritten. `engine.known_one_way_km` uses past quotes for the same school and destination first
+(halving round trips, then doubling again if "Round trip" is ticked). Otherwise `distance.py` looks the
+places up on OpenStreetMap (Nominatim for coordinates, OSRM for the road distance), free and without a key.
+Only the two place names are sent. If a place can't be found, the app says so and the distance is typed by hand.
+The public map services are for light use, which suits a test; for heavy use switch to a paid maps API.
+
 ## How it works
 
 1. `engine.py` loads the history from both sources, scores every past quote against the new trip
