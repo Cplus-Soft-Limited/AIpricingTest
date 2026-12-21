@@ -129,7 +129,8 @@ if go:
     n_dest = int((refs["dest_match"] == "same").sum())
 
     st.divider()
-    st.caption(f"Coach class: **{req.coach}** · {n_same} past quotes for this school · "
+    st.caption(f"Vehicle needed: **{req.coach}** (smallest in the fleet that fits {req.passengers}) · "
+               f"{n_same} past quotes for this school · "
                f"{n_dest} past quotes to this destination (within the selected set)")
 
     result = None
@@ -156,7 +157,7 @@ if go:
         left.metric("Code-only estimate", f"€{engine.apply_price_ending(baseline, school_history)}")
 
     used = set(result["reference_trip_ids"]) if result else set()
-    table = refs[["id", "pickup_location", "dropoff_location", "passengers", "seats", "distance_km",
+    table = refs[["id", "pickup_location", "dropoff_location", "passengers", "vehicle_seats", "distance_km",
                   "round_trip", "status", "price", "price_unit", "travel_date", "source", "score"]].copy()
     table.insert(0, "used", table["id"].isin(used))
     table["travel_date"] = table["travel_date"].dt.date

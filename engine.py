@@ -11,6 +11,7 @@ History comes from two places:
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -23,6 +24,7 @@ from prompt import SYSTEM_PROMPT
 
 DATA_PATH = Path(__file__).parent / "data" / "Total_quotations_lead.csv"
 ENQUIRIES_PATH = Path(__file__).parent / "data" / "enquiries_clean.csv"
+FLEET_PATH = Path(__file__).parent / "data" / "fleet_sizes.csv"
 
 ACCEPTED = {"COMPLETED", "BOOKED", "ACCEPTED"}
 USE_COLS = [
@@ -35,14 +37,25 @@ EXTRA_DEFAULTS = {"source": "school_system", "price_unit": "trip", "seats": np.n
 
 
 # ----------------------------------------------------------------- helpers
-def coach_class(passengers: int) -> str:
-    if passengers <= 20:
-        return "small"
-    if passengers <= 35:
-        return "medium"
-    if passengers <= 53:
-        return "large"
-    return "multi"
+def load_fleet(path: Path = FLEET_PATH) -> list[int]:
+    """Seat counts of the company's vehicles (the client's fleet list), smallest first, no repeats."""
+    seats = pd.to_numeric(pd.read_csv(path)["Seats"], errors="coerce").dropna().astype(int)
+    return sorted(set(seats))
+
+
+FLEET = load_fleet()
+
+
+def seats_for(passengers_per_vehicle: int) -> int:
+    """Smallest vehicle in the fleet with enough seats."""
+    return next((s for s in FLEET if s >= passengers_per_vehicle), FLEET[-1])
+
+
+def vehicles_for(passengers: int) -> tuple[int, int]:
+    """(seats per vehicle, number of vehicles) needed for a group. More than the biggest
+    vehicle holds means several, shared as evenly as possible."""
+    n = max(1, math.ceil(passengers / FLEET[-1]))
+    return seats_for(math.ceil(passengers / n)), n
 
 
 # -------------------------------------------------------------------- data
@@ -77,7 +90,12 @@ def load_history(path: Path = DATA_PATH, enquiries_path: Path = ENQUIRIES_PATH) 
     df["passengers"] = df["passengers"].astype(int)
     df["school_key"] = df["pickup_location"].map(place_key)
     df["dest_key"] = df["dropoff_location"].map(place_key)
-    df["coach_class"] = np.where(df["buses"] > 1, "multi", df["passengers"].map(coach_class))
+    # Which vehicle each past trip needed. The sheets often say it (seats); otherwise it is the
+    # smallest fleet vehicle that fits the group. A group bigger than the biggest vehicle is several.
+    df["buses"] = np.maximum(df["buses"], df["passengers"].map(lambda p: vehicles_for(p)[1]))
+    per_vehicle = np.ceil(df["passengers"] / df["buses"]).astype(int)
+    df["vehicle_known"] = df["seats"].notna()
+    df["vehicle_seats"] = np.where(df["vehicle_known"], df["seats"], per_vehicle.map(seats_for)).astype(int)
     return df.reset_index(drop=True)
 
 
@@ -115,8 +133,17 @@ class TripRequest:
     notes: str = ""
 
     @property
+    def vehicle_seats(self) -> int:
+        return vehicles_for(self.passengers)[0]
+
+    @property
+    def vehicles(self) -> int:
+        return vehicles_for(self.passengers)[1]
+
+    @property
     def coach(self) -> str:
-        return coach_class(self.passengers)
+        seats, n = vehicles_for(self.passengers)
+        return f"{seats}-seater" if n == 1 else f"{n} x {seats}-seater"
 
 
 def retrieve(history: pd.DataFrame, req: TripRequest, top_n: int = 40) -> pd.DataFrame:
@@ -128,7 +155,11 @@ def retrieve(history: pd.DataFrame, req: TripRequest, top_n: int = 40) -> pd.Dat
     h["same_school"] = h["school_key"].map(school_cache)
     dest_cache = {k: same_place(k, dest_key) for k in h["dest_key"].unique()}
     h["dest_match"] = h["dest_key"].map(dest_cache).map({True: "same", False: "different"})
-    h["same_coach"] = h["coach_class"] == req.coach
+    # Vehicle size: how far the past trip's vehicle is from the one this group needs (0 = same).
+    seat_gap = (h["vehicle_seats"] - req.vehicle_seats).abs() / np.maximum(h["vehicle_seats"], req.vehicle_seats)
+    same_count = h["buses"] == req.vehicles
+    h["same_coach"] = (seat_gap <= 0.12) & same_count
+    vehicle_score = 30 * np.clip(1 - 4 * seat_gap, 0, 1) * same_count
     h["same_type"] = h["round_trip"] == req.round_trip
 
     ref_date = pd.Timestamp(req.travel_date)
@@ -139,7 +170,7 @@ def retrieve(history: pd.DataFrame, req: TripRequest, top_n: int = 40) -> pd.Dat
     h["score"] = (
         h["same_school"] * 100
         + (h["dest_match"] == "same") * 60
-        + h["same_coach"] * 30
+        + vehicle_score
         + h["same_type"] * 10
         + h["status"].isin(ACCEPTED) * 5
         - np.minimum(dist_gap, 2.0) * 20
@@ -178,7 +209,9 @@ def build_user_message(req: TripRequest, refs: pd.DataFrame, fallback: int | Non
         "school": req.school,
         "destination": req.destination,
         "passengers": req.passengers,
-        "coach_class": req.coach,
+        "vehicle_seats_needed": req.vehicle_seats,
+        "vehicles_needed": req.vehicles,
+        "fleet_seat_sizes": FLEET,
         "distance_km": round(req.distance_km, 1),
         "round_trip": req.round_trip,
         "travel_date": req.travel_date.isoformat(),
@@ -193,10 +226,10 @@ def build_user_message(req: TripRequest, refs: pd.DataFrame, fallback: int | Non
             "same_school": bool(r.same_school),
             "dest_match": r.dest_match,
             "destination": str(r.dropoff_location).split(",")[0],
-            "coach_class": r.coach_class,
             "passengers": int(r.passengers),
             "distance_km": None if pd.isna(r.distance_km) else round(float(r.distance_km), 1),
-            "vehicle_seats": None if pd.isna(r.seats) else int(r.seats),
+            "vehicle_seats": int(r.vehicle_seats),
+            "vehicle_known": bool(r.vehicle_known),
             "buses": int(r.buses),
             "price_unit": r.price_unit,
             "round_trip": bool(r.round_trip),

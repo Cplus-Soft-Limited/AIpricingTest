@@ -49,7 +49,10 @@ The public map services are for light use, which suits a test; for heavy use swi
 ## How it works
 
 1. `engine.py` loads the history from both sources, scores every past quote against the new trip
-   (same school, same destination, coach class, distance, recency) and keeps the best 40.
+   (same school, same destination, vehicle size, distance, recency) and keeps the best 40.
+   Vehicle size comes from the client's fleet list (`data/fleet_sizes.csv`): a group needs the smallest
+   fleet vehicle with enough seats, and a group bigger than the biggest vehicle (85) needs several.
+   Past trips use the vehicle the sheet says was quoted, otherwise the one their group size needed.
    School and place names are matched through `places.py`, so "SCS" and
    "Skibbereen Community School, Gortnaclohy…" count as the same school.
 2. Those quotes plus the new trip go to OpenAI with the prompt in `prompt.py`.
