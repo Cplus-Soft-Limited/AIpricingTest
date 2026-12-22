@@ -10,7 +10,7 @@ import engine
 
 load_dotenv()
 
-st.set_page_config(page_title="Coach Quote Price Assistant", page_icon="🚌", layout="wide")
+st.set_page_config(page_title="DLCT Price Assistant", layout="wide")
 
 
 @st.cache_data
@@ -69,7 +69,7 @@ with st.sidebar:
                "Only trip details and prices are sent to OpenAI, never emails or phone numbers.")
 
 # -------------------------------------------------------------------- form
-st.title("🚌 Coach Quote Price Assistant")
+st.title("DLCT Price Assistant")
 st.write("Enter the trip details to get a suggested quote based on past quotes.")
 
 col1, col2 = st.columns(2)
