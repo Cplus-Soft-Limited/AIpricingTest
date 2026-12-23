@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 
 import distance
 import engine
+from places import school_display
 
 load_dotenv()
 
@@ -46,6 +47,40 @@ def combo(label: str, options: list[str], key: str) -> str:
     except TypeError:
         value = st.selectbox(label, options, key=key)
     return value or ""
+
+
+CONFIDENCE_COLOURS = {"high": "green", "medium": "orange", "low": "red"}
+
+
+def quotes_table(refs: pd.DataFrame, used: set[int]) -> None:
+    """The past quotes, the ones used for the price first. Display only."""
+    def short(name) -> str:
+        return "" if pd.isna(name) else str(name).split(",")[0].strip()
+
+    table = pd.DataFrame({
+        "Used": refs["id"].isin(used),
+        "Price": refs["price"].round().astype(int),
+        "Date": refs["travel_date"].dt.date,
+        "School": refs["pickup_location"].map(short).map(school_display),
+        "Destination": refs["dropoff_location"].map(short),
+        "Passengers": refs["passengers"],
+        "Seats": refs["vehicle_seats"],
+        "Km": refs["distance_km"],
+        "Round trip": refs["round_trip"],
+        "Status": refs["status"].str.capitalize(),
+        "Price is per": refs["price_unit"],
+        "Source": refs["source"].map(lambda s: "School system" if s == "school_system" else "Enquiry sheet"),
+        "ID": refs["id"],
+        "Match score": refs["score"].round(1),
+    })
+    # A stable sort keeps the best-match order inside the used and the unused group.
+    table = table.sort_values("Used", ascending=False, kind="stable")
+    st.dataframe(table, width="stretch", hide_index=True, column_config={
+        "Price": st.column_config.NumberColumn(format="€%d"),
+        "Date": st.column_config.DateColumn(format="DD MMM YYYY"),
+        "Km": st.column_config.NumberColumn(format="%.0f"),
+        "ID": st.column_config.NumberColumn(format="%d"),
+    })
 
 
 # ----------------------------------------------------------------- sidebar
@@ -140,11 +175,6 @@ if go:
     n_dest = int((refs["dest_match"] == "same").sum())
 
     st.divider()
-    why = "chosen" if vehicle_choice else f"smallest in the fleet that fits {req.passengers}"
-    st.caption(f"Vehicle priced: **{req.coach}** ({why}) · "
-               f"{n_same} past quotes for this school · "
-               f"{n_dest} past quotes to this destination (within the selected set)")
-
     result = None
     if api_key:
         with st.spinner("Asking OpenAI..."):
@@ -157,23 +187,37 @@ if go:
         st.info("No OpenAI API key is set on the server, so only the code-only estimate is shown. "
                 "Add OPENAI_API_KEY to the app's Secrets (or to .env when running locally).")
 
-    left, right = st.columns(2)
+    final = None
     if result:
         final = engine.apply_price_ending(result["suggested_price"], school_history)
-        left.metric("Suggested price", f"€{final}")
-        right.metric("Confidence", result["confidence"].capitalize())
-        st.write(f"**Why:** {result['reasoning']}")
-        if baseline is not None:
-            st.caption(f"Code-only estimate (median of comparable trips): €{baseline}. "
-                       f"OpenAI raw answer before rounding: €{result['suggested_price']}.")
     elif baseline is not None:
-        left.metric("Code-only estimate", f"€{engine.apply_price_ending(baseline, school_history)}")
+        final = engine.apply_price_ending(baseline, school_history)
+
+    if final is not None:
+        with st.container(border=True):
+            st.caption("Suggested price" if result else "Code-only estimate")
+            badge = ""
+            if result:
+                level = result["confidence"]
+                badge = f" :{CONFIDENCE_COLOURS.get(level, 'gray')}-badge[{level.capitalize()} confidence]"
+            st.markdown(f"# €{final:,}{badge}")
+            trip = "there and back" if round_trip else "one way"
+            st.markdown(f"**{req.coach}** · {req.passengers} passengers · {req.distance_km:g} km {trip}")
+            if result:
+                st.markdown("**Why this price**")
+                st.write(result["reasoning"])
 
     used = set(result["reference_trip_ids"]) if result else set()
-    table = refs[["id", "pickup_location", "dropoff_location", "passengers", "vehicle_seats", "distance_km",
-                  "round_trip", "status", "price", "price_unit", "travel_date", "source", "score"]].copy()
-    table.insert(0, "used", table["id"].isin(used))
-    table["travel_date"] = table["travel_date"].dt.date
-    table["score"] = table["score"].round(1)
+    why = "chosen" if vehicle_choice else f"smallest in the fleet that fits {req.passengers}"
+    with st.expander("How this was worked out"):
+        st.write(f"- Vehicle priced: {req.coach} ({why})\n"
+                 f"- Past quotes looked at: {len(refs)}, of which {n_same} are for this school "
+                 f"and {n_dest} go to this destination")
+        if result and baseline is not None:
+            st.write(f"- Code-only estimate (median of comparable trips): €{baseline}\n"
+                     f"- OpenAI answer before rounding: €{result['suggested_price']}")
+
     st.subheader("Past quotes considered")
-    st.dataframe(table, width="stretch", hide_index=True)
+    if used:
+        st.caption("The quotes used for this price are at the top.")
+    quotes_table(refs, used)
