@@ -98,7 +98,10 @@ def auto_distance(school: str, destination: str, round_trip: bool) -> tuple[floa
             source = "Distance worked out from the map (road distance, please check it)."
         except distance.DistanceError:
             return None, "Could not work out the distance for these places, please type it."
-    return round(one_way * (2 if round_trip else 1)), source
+    total = round(one_way * (2 if round_trip else 1))
+    if round_trip:
+        source += f" {total} km is there and back ({total / 2:g} km each way)."
+    return total, source
 
 
 # Fill the distance when the school, destination or round-trip choice changes. The box stays
@@ -109,8 +112,8 @@ if school and destination and st.session_state.get("trip_key") != trip_key:
     st.session_state["trip_key"] = trip_key
     with st.spinner("Working out the distance..."):
         km, st.session_state["distance_note"] = auto_distance(school, destination, round_trip)
-    if km:
-        st.session_state["distance_km"] = float(min(max(km, 1), 3000))
+    # Not found: empty the box, never leave the previous trip's distance in it.
+    st.session_state["distance_km"] = float(min(max(km, 1), 3000)) if km else None
 
 with col2:
     passengers = st.number_input("Passengers (students + teachers)", min_value=1, max_value=300, value=30)
@@ -121,7 +124,7 @@ with col2:
     if st.session_state.get("distance_note"):
         st.caption(st.session_state["distance_note"])
 
-go = st.button("Calculate price", type="primary", disabled=not (school and destination))
+go = st.button("Calculate price", type="primary", disabled=not (school and destination and distance_km))
 
 # ------------------------------------------------------------------ result
 if go:
