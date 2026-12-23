@@ -11,7 +11,7 @@ from places import school_display
 
 load_dotenv()
 
-st.set_page_config(page_title="DLCT Price Assistant", layout="wide")
+st.set_page_config(page_title="School DLCT Price Assistant", layout="wide")
 
 
 @st.cache_data
@@ -104,7 +104,7 @@ with st.sidebar:
                "Only trip details and prices are sent to OpenAI, never emails or phone numbers.")
 
 # -------------------------------------------------------------------- form
-st.title("DLCT Price Assistant")
+st.title("School DLCT Price Assistant")
 st.write("Enter the trip details to get a suggested quote based on past quotes.")
 
 col1, col2 = st.columns(2)

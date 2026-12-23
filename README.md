@@ -1,4 +1,4 @@
-# DLCT Price Assistant
+# School DLCT Price Assistant
 
 Streamlit app that suggests a coach quote price from past quotes (`data/Total_quotations_lead.csv`) using OpenAI.
 
